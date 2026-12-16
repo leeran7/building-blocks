@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **"Update the app to play this level" on iOS 2.1** — the store build sent an older level engine version than the live server (v6 since #291), so every level ticket was refused. Version moves to 2.1.1 (iOS build 5, Android versionCode 5) for a fresh build from main, and `/api/levels/ticket` now logs the engine version a refused app sent.
 - **Climb HUD after a win** — with no goal bar or power-up chips showing
   (after clearing a level, and in the endless climb), the back and sound
   buttons jumped to the left and squeezed Lava Clearance off the right edge,

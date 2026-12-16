@@ -224,6 +224,24 @@ describe("POST /api/levels/ticket", () => {
     expect(issueLevelTicket).not.toHaveBeenCalled();
   });
 
+  it("logs the engine version a stale app sent", async () => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    const res = await ticket({ season: 1, level: 3, simVersion: SIM - 1 });
+    expect(res.status).toBe(409);
+    expect(warn).toHaveBeenCalledWith(
+      "[levels/ticket] sim version mismatch",
+      expect.objectContaining({ level: 3, clientSimVersion: SIM - 1, serverSimVersion: SIM }),
+    );
+    warn.mockRestore();
+  });
+
+  it("does not log a mismatch for a current app", async () => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    await ticket({ season: 1, level: 1, simVersion: SIM });
+    expect(warn).not.toHaveBeenCalledWith("[levels/ticket] sim version mismatch", expect.anything());
+    warn.mockRestore();
+  });
+
   it("refuses when the season needs a newer engine than the server's", async () => {
     vi.mocked(activeLevelSeason).mockResolvedValueOnce({ id: 1, minLevelSimVersion: SIM + 1 });
     expect((await ticket({ season: 1, level: 1, simVersion: SIM })).status).toBe(409);
