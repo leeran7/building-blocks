@@ -70,7 +70,9 @@
   },
   "pnpm": {
     "overrides": {
-      "jwks-rsa>jose": "^5"
+      "jwks-rsa>jose": "^5",
+      "cross-spawn@>=7.0.0 <7.1.0": "^7.1.0",
+      "websocket-driver@<0.8.0": "^0.8.0"
     },
     "patchedDependencies": {
       "@capgo/native-purchases@8.8.1": "patches/@capgo__native-purchases@8.8.1.patch"
