@@ -105,6 +105,16 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
   // server behind the season's minimum engine) is stopped here, before it
   // spends a life (design §7).
   if (body.simVersion !== LEVEL_SIM_VERSION || LEVEL_SIM_VERSION < active.minLevelSimVersion) {
+    // Logged so a store build that shipped a stale engine shows up in the
+    // runtime logs with the version it sent, instead of only as a 409.
+    console.warn("[levels/ticket] sim version mismatch", {
+      uid: player.uid,
+      season,
+      level,
+      clientSimVersion: typeof body.simVersion === "number" ? body.simVersion : null,
+      serverSimVersion: LEVEL_SIM_VERSION,
+      seasonMinSimVersion: active.minLevelSimVersion,
+    });
     return reject(409, "SIM_VERSION_MISMATCH", "Update the app to play levels");
   }
   if (booster !== null && !allowedBoosters.includes(booster)) {
